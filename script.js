@@ -12,22 +12,6 @@
   const siteFavicon = document.querySelector('#site-favicon');
   const brandLogos = document.querySelectorAll('.who img, .wordmark img');
   const siteHeaders = document.querySelectorAll('.site-header, .top');
-  let lenis = null;
-
-  // Initialize Lenis smooth scrolling when reduced motion is not requested.
-  if (!REDUCED_MOTION && window.Lenis) {
-    lenis = new Lenis({
-      smoothWheel: true,
-      wheelMultiplier: 1,
-      lerp: .15
-    });
-
-    (function raf(time) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
-    })();
-  }
-
   // Mobile navigation.
   function closeNav() {
     if (!nav || !navToggle) return;
@@ -97,45 +81,11 @@
     );
   });
 
-  function getAnchorScrollOffset() {
-    const scrollPadding = Number.parseFloat(
-      getComputedStyle(document.documentElement).scrollPaddingTop
-    );
-
-    if (Number.isFinite(scrollPadding)) return -scrollPadding;
-
-    const headerHeight = document.querySelector('.top')?.getBoundingClientRect().height ?? 0;
-    return -(headerHeight + 24);
-  }
-
-  // Same-page anchor navigation.
+  // Keep in-page navigation native. The browser handles scrolling;
+  // this listener only closes the mobile menu after a section is selected.
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    if (anchor === backToTop) return;
-
-    anchor.addEventListener('click', event => {
-      const hash = anchor.getAttribute('href');
-
-      if (!hash || hash === '#') return;
-
-      const target = document.getElementById(decodeURIComponent(hash.slice(1)));
-
-      if (!target) return;
-
-      event.preventDefault();
-      closeNav();
-
-      if (lenis && !REDUCED_MOTION) {
-        lenis.scrollTo(target, { offset: getAnchorScrollOffset() });
-      } else {
-        target.scrollIntoView({
-          behavior: REDUCED_MOTION ? 'auto' : 'smooth',
-          block: 'start'
-        });
-      }
-
-      if (history.replaceState) {
-        history.replaceState(null, '', hash);
-      }
+    anchor.addEventListener('click', () => {
+      if (anchor !== backToTop) closeNav();
     });
   });
 
@@ -240,32 +190,8 @@
     { passive: true }
   );
 
-  lenis?.on('scroll', ({ scroll }) => {
-    updateScrollControls(scroll);
-    updateActiveSection();
-  });
-
   updateScrollControls();
   updateActiveSection();
-
-  // Back-to-top control.
-  backToTop?.addEventListener('click', event => {
-    event.preventDefault();
-    closeNav();
-
-    if (lenis && !REDUCED_MOTION) {
-      lenis.scrollTo(0, { immediate: false });
-    } else {
-      window.scrollTo({
-        top: 0,
-        behavior: REDUCED_MOTION ? 'auto' : 'smooth'
-      });
-    }
-
-    if (history.replaceState) {
-      history.replaceState(null, '', '#top');
-    }
-  });
 
   // Reset mobile navigation when switching to desktop.
   const desktopQuery = window.matchMedia('(min-width: 821px)');
