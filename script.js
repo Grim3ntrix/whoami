@@ -16,7 +16,11 @@
 
   // Initialize Lenis smooth scrolling when reduced motion is not requested.
   if (!REDUCED_MOTION && window.Lenis) {
-    lenis = new Lenis({ lerp: .09 });
+    lenis = new Lenis({
+      smoothWheel: true,
+      wheelMultiplier: 1,
+      lerp: .15
+    });
 
     (function raf(time) {
       lenis.raf(time);
@@ -64,7 +68,6 @@
     themeToggle?.setAttribute('aria-pressed', String(light));
     themeToggle?.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
 
-    if (themeIcon) themeIcon.textContent = light ? '☾' : '☼';
     if (themeLabel) themeLabel.textContent = light ? 'Dark mode' : 'Light mode';
 
     themeMeta?.setAttribute('content', light ? '#F2F3ED' : '#0B0D0C');
