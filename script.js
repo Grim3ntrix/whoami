@@ -85,7 +85,7 @@
     }
   }
 
-  applyTheme(getSavedTheme() === 'light' ? 'light' : 'dark');
+  applyTheme(getSavedTheme() === 'dark' ? 'dark' : 'light');
 
   themeToggle?.addEventListener('click', () => {
     applyTheme(
@@ -93,6 +93,17 @@
       true
     );
   });
+
+  function getAnchorScrollOffset() {
+    const scrollPadding = Number.parseFloat(
+      getComputedStyle(document.documentElement).scrollPaddingTop
+    );
+
+    if (Number.isFinite(scrollPadding)) return -scrollPadding;
+
+    const headerHeight = document.querySelector('.top')?.getBoundingClientRect().height ?? 0;
+    return -(headerHeight + 24);
+  }
 
   // Same-page anchor navigation.
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -111,7 +122,7 @@
       closeNav();
 
       if (lenis && !REDUCED_MOTION) {
-        lenis.scrollTo(target, { offset: -12 });
+        lenis.scrollTo(target, { offset: getAnchorScrollOffset() });
       } else {
         target.scrollIntoView({
           behavior: REDUCED_MOTION ? 'auto' : 'smooth',
@@ -125,49 +136,39 @@
     });
   });
 
-  // Active navigation section.
+  // Active navigation section, measured against the same sticky-header offset
+  // used by anchor scrolling. This avoids competing IntersectionObserver callbacks.
   const sectionLinks = [...document.querySelectorAll('.primary-nav a[href^="#"]')];
-  const homeSection = document.querySelector('#home');
+  const navSections = sectionLinks
+    .map(link => ({
+      link,
+      section: document.getElementById(link.hash.slice(1))
+    }))
+    .filter(item => item.section);
 
-  function clearActiveSection() {
+  function updateActiveSection() {
+    const headerHeight = document.querySelector('.top')?.getBoundingClientRect().height ?? 0;
+    const marker = window.scrollY + headerHeight + Math.min(window.innerHeight * 0.32, 260);
+    let activeLink = null;
+
+    navSections.forEach(({ link, section }) => {
+      const sectionTop = section.getBoundingClientRect().top + window.scrollY;
+      if (sectionTop <= marker) activeLink = link;
+    });
+
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+      activeLink = navSections.at(-1)?.link ?? activeLink;
+    }
+
     sectionLinks.forEach(link => {
-      link.classList.remove('is-active');
-      link.removeAttribute('aria-current');
+      const active = link === activeLink;
+      link.classList.toggle('is-active', active);
+      if (active) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
     });
   }
 
-  if ('IntersectionObserver' in window) {
-    const sectionObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-
-        // The hero is the introduction, not a dedicated navigation section.
-        if (entry.target.id === 'home') {
-          clearActiveSection();
-          return;
-        }
-
-        sectionLinks.forEach(link => {
-          const active = link.getAttribute('href') === `#${entry.target.id}`;
-
-          link.classList.toggle('is-active', active);
-
-          if (active) link.setAttribute('aria-current', 'location');
-          else link.removeAttribute('aria-current');
-        });
-      });
-    }, { rootMargin: '-25% 0px -60% 0px', threshold: 0 });
-
-    sectionLinks.forEach(link => {
-      const section = document.getElementById(link.hash.slice(1));
-      if (section) sectionObserver.observe(section);
-    });
-
-    // Also observe the hero so the active navigation line disappears at the top.
-    if (homeSection) sectionObserver.observe(homeSection);
-  }
-
-    // Scroll reveal animations.
+  // Scroll reveal animations.
   if (!REDUCED_MOTION && 'IntersectionObserver' in window) {
     const revealElements = document.querySelectorAll(
       '.project-card, ' +
@@ -229,13 +230,13 @@
 
   window.addEventListener(
     'scroll',
-    () => updateScrollControls(window.scrollY),
+    () => {\n      updateScrollControls(window.scrollY);\n      updateActiveSection();\n    },
     { passive: true }
   );
 
-  lenis?.on('scroll', ({ scroll }) => updateScrollControls(scroll));
+  lenis?.on('scroll', ({ scroll }) => {\n    updateScrollControls(scroll);\n    updateActiveSection();\n  });
 
-  updateScrollControls();
+  updateScrollControls();\n  updateActiveSection();
 
   // Back-to-top control.
   backToTop?.addEventListener('click', event => {
@@ -257,7 +258,7 @@
   });
 
   // Reset mobile navigation when switching to desktop.
-  const desktopQuery = window.matchMedia('(min-width: 901px)');
+  const desktopQuery = window.matchMedia('(min-width: 821px)');
 
   desktopQuery.addEventListener?.('change', event => {
     if (event.matches) closeNav();
