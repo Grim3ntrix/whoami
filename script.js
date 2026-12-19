@@ -89,25 +89,37 @@
     });
   });
 
-  // Active navigation section, measured against the same sticky-header offset
-  // used by anchor scrolling. This avoids competing IntersectionObserver callbacks.
+  // Cache section positions outside the scroll handler. Reading every section's
+  // layout on every wheel event can cause repeated synchronous layout work.
   const sectionLinks = [...document.querySelectorAll('.primary-nav a[href^="#"]')];
   const navSections = sectionLinks
     .map(link => ({
       link,
-      section: document.getElementById(link.hash.slice(1))
+      section: document.getElementById(link.hash.slice(1)),
+      top: 0
     }))
     .filter(item => item.section);
 
+  let headerHeight = 0;
+
+  function refreshSectionPositions() {
+    headerHeight = document.querySelector('.top')?.getBoundingClientRect().height ?? 0;
+
+    navSections.forEach(item => {
+      item.top = item.section.getBoundingClientRect().top + window.scrollY;
+    });
+
+    updateActiveSection();
+  }
+
   function updateActiveSection() {
-    const headerHeight = document.querySelector('.top')?.getBoundingClientRect().height ?? 0;
     const marker = window.scrollY + headerHeight + Math.min(window.innerHeight * 0.32, 260);
     let activeLink = null;
 
-    navSections.forEach(({ link, section }) => {
-      const sectionTop = section.getBoundingClientRect().top + window.scrollY;
-      if (sectionTop <= marker) activeLink = link;
-    });
+    for (const item of navSections) {
+      if (item.top <= marker) activeLink = item.link;
+      else break;
+    }
 
     if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
       activeLink = navSections.at(-1)?.link ?? activeLink;
@@ -181,17 +193,26 @@
     backToTop?.classList.toggle('is-visible', scrollPosition > 420);
   }
 
-  window.addEventListener(
-    'scroll',
-    () => {
-      updateScrollControls(window.scrollY);
+  // Coalesce scroll work to at most one update per animation frame.
+  let scrollUpdateQueued = false;
+
+  window.addEventListener('scroll', () => {
+    if (scrollUpdateQueued) return;
+
+    scrollUpdateQueued = true;
+    window.requestAnimationFrame(() => {
+      const scrollPosition = window.scrollY;
+      updateScrollControls(scrollPosition);
       updateActiveSection();
-    },
-    { passive: true }
-  );
+      scrollUpdateQueued = false;
+    });
+  }, { passive: true });
+
+  window.addEventListener('resize', refreshSectionPositions, { passive: true });
+  window.addEventListener('load', refreshSectionPositions, { once: true });
 
   updateScrollControls();
-  updateActiveSection();
+  refreshSectionPositions();
 
   // Reset mobile navigation when switching to desktop.
   const desktopQuery = window.matchMedia('(min-width: 821px)');
