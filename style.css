@@ -34,7 +34,7 @@ html[data-theme="dark"] {
   --accent-ink: #11150d;
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-height) + 24px); }
+html { scroll-behavior: auto; scroll-padding-top: calc(var(--header-height) + 24px); }
 body {
   margin: 0;
   background: var(--bg);
@@ -185,11 +185,19 @@ img { max-width: 100%; }
 .simple-entry, .education-entry { padding: 20px 0; border-top: 1px solid var(--line); }
 .simple-entry h3, .education-entry h3 { font-size: 19px; }
 .simple-entry p, .education-entry p { margin: 6px 0 0; color: var(--muted); font-size: 13px; }
+.education-details { display: flex; align-items: center; gap: 18px; min-width: 0; }
+.education-logo { display: block; width: 58px; height: 58px; flex: 0 0 58px; object-fit: contain; }
+.education-details > div { min-width: 0; }
 .certification-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
 .certification-card { display: flex; flex-direction: column; align-items: flex-start; }
-.certificate-thumbnail { display: block; width: calc(100% + 40px); aspect-ratio: 16 / 10; margin: -20px -20px 20px; padding: 0; overflow: hidden; border: 0; border-bottom: 1px solid var(--line); background: var(--panel-2); cursor: zoom-in; }
-.certificate-thumbnail img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .35s var(--ease); }
-.certificate-thumbnail:hover img { transform: scale(1.035); }
+.certificate-thumbnail { display: grid; place-items: center; width: calc(100% + 40px); aspect-ratio: 16 / 10; margin: -20px -20px 20px; padding: 12px; overflow: hidden; border: 0; border-bottom: 1px solid var(--line); background: var(--panel-2); cursor: zoom-in; }
+.certificate-thumbnail img { display: block; width: 100%; height: 100%; object-fit: contain; transition: transform .35s var(--ease); }
+.certificate-thumbnail:hover img { transform: scale(1.015); }
+.theme-toggle-icon { display: inline-grid; place-items: center; width: 16px; height: 16px; }
+.theme-toggle-icon svg { display: block; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.theme-toggle-icon .icon-sun { display: none; }
+html[data-theme="dark"] .theme-toggle-icon .icon-moon { display: none; }
+html[data-theme="dark"] .theme-toggle-icon .icon-sun { display: block; }
 .certification-card > span { color: var(--accent); font: 500 9px var(--mono); letter-spacing: .08em; }
 .certification-card h3 { margin-top: 11px; font-size: 17px; }
 .certification-card > p { margin: 8px 0 0; color: var(--muted); font-size: 12px; }
@@ -283,6 +291,8 @@ img { max-width: 100%; }
   .wrap, .section-shell { width: calc(100% - 36px); }
   .who { font-size: 14px; }
   .who img { width: 27px; height: 27px; }
+  .education-details { gap: 13px; }
+  .education-logo { width: 48px; height: 48px; flex-basis: 48px; }
   .hero { display: block; padding-block: 76px 62px; }
   .hero h1 { font-size: clamp(48px, 13vw, 68px); }
   .hero-description { margin-top: 22px; font-size: 14px; }
