@@ -67,7 +67,7 @@
     if (themeIcon) themeIcon.textContent = light ? '☾' : '☼';
     if (themeLabel) themeLabel.textContent = light ? 'Dark mode' : 'Light mode';
 
-    themeMeta?.setAttribute('content', light ? '#F4F4F0' : '#0A0B09');
+    themeMeta?.setAttribute('content', light ? '#F2F3ED' : '#0B0D0C');
 
     // Update favicon and header/footer logos.
     const logoPath = light
