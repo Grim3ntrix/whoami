@@ -230,13 +230,20 @@
 
   window.addEventListener(
     'scroll',
-    () => {\n      updateScrollControls(window.scrollY);\n      updateActiveSection();\n    },
+    () => {
+      updateScrollControls(window.scrollY);
+      updateActiveSection();
+    },
     { passive: true }
   );
 
-  lenis?.on('scroll', ({ scroll }) => {\n    updateScrollControls(scroll);\n    updateActiveSection();\n  });
+  lenis?.on('scroll', ({ scroll }) => {
+    updateScrollControls(scroll);
+    updateActiveSection();
+  });
 
-  updateScrollControls();\n  updateActiveSection();
+  updateScrollControls();
+  updateActiveSection();
 
   // Back-to-top control.
   backToTop?.addEventListener('click', event => {
