@@ -64,7 +64,7 @@
     themeToggle?.setAttribute('aria-pressed', String(light));
     themeToggle?.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
 
-    if (themeIcon) themeIcon.textContent = light ? '☾' : '☼';
+    // The moon and sun SVGs are switched by the document theme CSS.
     if (themeLabel) themeLabel.textContent = light ? 'Dark mode' : 'Light mode';
 
     themeMeta?.setAttribute('content', light ? '#F2F3ED' : '#0B0D0C');
