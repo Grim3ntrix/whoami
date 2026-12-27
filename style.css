@@ -90,7 +90,7 @@ img { max-width: 100%; }
   right: 0;
   bottom: 2px;
   left: 0;
-  height: 1px;
+  height: 2px;
   background: var(--accent);
   content: "";
   transform: scaleX(0);
@@ -168,16 +168,9 @@ html[data-theme="dark"] .theme-toggle-icon .icon-sun { display: block; }
 .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 .project-card, .placeholder-card, .skill-card, .game-card {
   min-width: 0; padding: 20px; border: 1px solid var(--line); background: var(--panel);
-  transition: border-color .25s ease, transform .25s var(--ease), background .25s ease;
-}
-.project-card:hover, .placeholder-card:hover, .skill-card:hover, .game-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--line);
-  background: var(--panel-2);
 }
 .project-visual { aspect-ratio: 16 / 10; margin: -20px -20px 20px; overflow: hidden; background: var(--panel-2); }
-.project-visual.project-image img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; transition: transform .4s var(--ease); }
-.project-card:hover .project-visual img { transform: scale(1.025); }
+.project-visual.project-image img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; }
 .project-categories, .tag-list, .game-technologies { display: flex; flex-wrap: wrap; gap: 7px; }
 .project-categories { margin-bottom: 13px; }
 .project-categories span, .tag-list span, .game-technologies span {
