@@ -170,7 +170,11 @@ html[data-theme="dark"] .theme-toggle-icon .icon-sun { display: block; }
   min-width: 0; padding: 20px; border: 1px solid var(--line); background: var(--panel);
 }
 .project-visual { aspect-ratio: 16 / 10; margin: -20px -20px 20px; overflow: hidden; background: var(--panel-2); }
-.project-visual.project-image img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; }
+.project-visual.project-image img {
+  display: block; width: 100%; height: 100%; object-fit: contain; object-position: center;
+  transition: transform .3s var(--ease);
+}
+.project-visual.project-image:hover img { transform: scale(1.025); }
 .project-categories, .tag-list, .game-technologies { display: flex; flex-wrap: wrap; gap: 7px; }
 .project-categories { margin-bottom: 13px; }
 .project-categories span, .tag-list span, .game-technologies span {
@@ -204,8 +208,22 @@ html[data-theme="dark"] .theme-toggle-icon .icon-sun { display: block; }
 .skill-card { padding: 20px; }
 .skill-card-heading h3 { font-size: 18px; }
 .skill-list { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 22px; }
-.skill-item { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 6px 9px; border: 1px solid var(--line); color: var(--muted); font-size: 11px; }
-.skill-item img, .skill-custom-icon { width: 17px; height: 17px; object-fit: contain; }
+.skill-item {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 6px 9px;
+  border: 1px solid var(--line); background: transparent; color: var(--muted); font-size: 11px;
+  transition: transform .2s var(--ease), border-color .2s ease, background .2s ease, color .2s ease;
+}
+.skill-item:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  background: var(--panel-2);
+  color: var(--text);
+}
+.skill-item img, .skill-custom-icon {
+  width: 17px; height: 17px; object-fit: contain;
+  transition: transform .2s var(--ease);
+}
+.skill-item:hover img, .skill-item:hover .skill-custom-icon { transform: scale(1.1); }
 .skill-custom-icon { color: var(--accent); }
 .simple-entry, .education-entry { padding: 20px 0; border-top: 1px solid var(--line); }
 .simple-entry h3, .education-entry h3 { font-size: 19px; }
