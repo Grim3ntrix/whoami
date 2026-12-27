@@ -169,6 +169,10 @@ html[data-theme="dark"] .theme-toggle-icon .icon-sun { display: block; }
 .project-card, .placeholder-card, .skill-card, .game-card {
   min-width: 0; padding: 20px; border: 1px solid var(--line); background: var(--panel);
 }
+.project-card {
+  display: flex;
+  flex-direction: column;
+}
 .project-visual { aspect-ratio: 16 / 10; margin: -20px -20px 20px; overflow: hidden; background: var(--panel-2); }
 .project-visual.project-image img {
   display: block; width: 100%; height: 100%; object-fit: contain; object-position: center;
@@ -189,11 +193,15 @@ html[data-theme="dark"] .theme-toggle-icon .icon-sun { display: block; }
 }
 .project-card > p { min-height: 94px; margin: 13px 0 18px; }
 .tag-list { margin-top: 16px; }
-.project-actions { display: flex; align-items: center; margin-top: 22px; padding-top: 15px; border-top: 1px solid var(--line); }
+.project-actions {
+  display: flex; align-items: center; margin-top: auto; padding-top: 15px;
+  border-top: 1px solid var(--line);
+}
 .project-actions a, .certification-action {
   display: inline-flex; align-items: center; gap: 10px; color: var(--accent); font: 500 10px/1.4 var(--mono);
 }
-.project-actions a:hover, .certification-action:hover { text-decoration: underline; text-underline-offset: 4px; }
+.project-actions a:hover { color: var(--text); text-decoration: none; }
+.certification-action:hover { text-decoration: underline; text-underline-offset: 4px; }
 .project-status { display: inline-flex; align-items: center; gap: 8px; color: var(--quiet); font: 500 10px var(--mono); }
 .project-status svg { width: 15px; height: 15px; }
 .timeline-item { display: grid; grid-template-columns: 145px minmax(0, 1fr); gap: 25px; padding: 25px 0; border-top: 1px solid var(--line); }
