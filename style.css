@@ -191,10 +191,15 @@ html[data-theme="dark"] .theme-toggle-icon .icon-sun { display: block; }
 .project-card > p, .placeholder-card > p, .game-card-content > p {
   color: var(--muted); font-size: 13px; line-height: 1.8;
 }
-.project-card > p { min-height: 94px; margin: 13px 0 18px; }
+.project-details {
+  margin-top: 13px;
+}
+.project-details > p {
+  margin: 0;
+}
 .tag-list { margin-top: 16px; }
 .project-actions {
-  display: flex; align-items: center; margin-top: auto; padding-top: 15px;
+  display: flex; align-items: center; margin-top: auto; padding-top: 22px;
   border-top: 1px solid var(--line);
 }
 .project-actions a, .certification-action {
